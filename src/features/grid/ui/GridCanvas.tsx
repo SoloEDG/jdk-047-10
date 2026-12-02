@@ -49,7 +49,7 @@ export function GridCanvas({ grid, size, events, disabled, onPaint }: Props) {
     onPaint(current.last, index, current.value);
     current.last = index;
   }
-  return <canvas ref={canvasRef} width={624} height={624} aria-label="24乘24演化网格，点击或拖动绘制细胞" role="img"
+  return <canvas ref={canvasRef} width={624} height={624} aria-label={`${size}乘${size}演化网格，点击或拖动绘制细胞`} role="img"
     onPointerDown={event => {
       if (disabled || event.button !== 0) return;
       event.currentTarget.setPointerCapture(event.pointerId);
